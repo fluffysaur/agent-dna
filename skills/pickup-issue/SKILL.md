@@ -16,7 +16,7 @@ Select, claim and set up a branch for the highest-priority unassigned backlog is
   ```bash
   gh issue list --label backlog --label P0 --state open --search "no:assignee" --json number,title,labels,createdAt --limit 10
   ```
-  Skip any issue with an assignee (yourself included: it is already picked up). Keep `needs-db` issues. Within a tier, take the oldest. Then fetch the full body.
+  Skip any issue with an assignee (yourself included: it is already picked up). Keep `needs-db` issues, unless the project makes them wait for the user to confirm the SQL has run: then ask before taking one. Within a tier, take the oldest. Then fetch the full body.
 
 Done when one open, unassigned issue is chosen and its body is read.
 

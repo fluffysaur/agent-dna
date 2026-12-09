@@ -69,10 +69,10 @@ Anything in the way that isn't a symlink is moved to `~/.agent-dna-backup/<times
 
 ### Cloud sessions
 
-The repo is private, so clone with a GitHub token available in the environment. Add this to the cloud environment's setup script:
+Add this to the cloud environment's setup script:
 
 ```bash
-git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/fluffysaur/agent-dna.git" ~/agent-dna \
+git clone --depth 1 https://github.com/fluffysaur/agent-dna.git ~/agent-dna \
   && ~/agent-dna/install.sh --cloud
 ```
 

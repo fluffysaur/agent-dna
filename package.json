@@ -1,0 +1,13 @@
+{
+  "name": "@fluffysaur/agent-dna",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Skills and workflow guides for coding agents (Claude Code, Antigravity, Kiro).",
+  "author": "Tan Yi Jia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fluffysaur/agent-dna.git"
+  },
+  "files": ["skills", "vendor", "guides", "core.md", "install.sh", "LICENSE"]
+}

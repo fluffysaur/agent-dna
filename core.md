@@ -1,6 +1,6 @@
 # agent-dna core
 
-Always-on rules from github.com/fluffysaur/agent-dna. Topic guides live in `~/.agent-dna/guides/`; read the one that matches the work before doing it.
+Always-on rules from github.com/fluffysaur/agent-dna. Topic guides live in `~/.agent-dna/guides/` (or `.agent-dna/guides/` for project-local installs); read the one that matches the work before doing it.
 
 ## Models and cost
 

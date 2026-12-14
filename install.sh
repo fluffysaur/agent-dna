@@ -10,7 +10,7 @@
 #                                 isn't installed there
 #   ./install.sh --auto           for package.json "prepare": skips CI, uses --cloud
 #                                 in remote sessions, --project . if ~/.agent-dna is
-#                                 missing, or checks version mismatch if present
+#                                 missing, or compares contents if present
 #   ./install.sh --dry-run        show what would change
 set -euo pipefail
 
@@ -50,8 +50,13 @@ while [ "$#" -gt 0 ]; do
     esac
 done
 
-pkg_version() {
-    sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$1/package.json" | head -n 1
+# same_content <dir> <dir>: compare everything the package ships. Contents, not
+# versions, so a change is noticed even when package.json wasn't bumped.
+same_content() {
+    local item
+    for item in skills vendor guides core.md install.sh; do
+        diff -rq -x .DS_Store "$1/$item" "$2/$item" >/dev/null 2>&1 || return 1
+    done
 }
 
 if [ "$AUTO" = 1 ]; then
@@ -62,10 +67,8 @@ if [ "$AUTO" = 1 ]; then
         CLOUD=1
         MODE="global"
     elif [ -e "$HOME/.agent-dna" ]; then
-        GLOBAL_VER="$(pkg_version "$HOME/.agent-dna" 2>/dev/null || true)"
-        LOCAL_VER="$(pkg_version "$REPO" 2>/dev/null || true)"
-        if [ -n "$GLOBAL_VER" ] && [ -n "$LOCAL_VER" ] && [ "$GLOBAL_VER" != "$LOCAL_VER" ]; then
-            echo "agent-dna: global ~/.agent-dna (v$GLOBAL_VER) differs from repo package (v$LOCAL_VER)."
+        if ! same_content "$HOME/.agent-dna" "$REPO"; then
+            echo "agent-dna: global ~/.agent-dna differs from the version this repo installs."
             if [ -t 0 ]; then
                 printf "  1) Keep global ~/.agent-dna [default]\n  2) Pull & re-install global ~/.agent-dna\n  3) Install repo-locally into %s\nChoose [1]: " "$(pwd)"
                 read -r choice || choice="1"

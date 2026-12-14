@@ -67,6 +67,12 @@ It:
 
 Anything in the way that isn't a symlink is moved to `~/.agent-dna-backup/<timestamp>/` first. Re-run any time; `git pull` updates everything in place.
 
+Optional: to re-run the installer automatically after a pull or branch switch, enable the tracked git hooks in your clone. They skip linked worktrees, so a temporary worktree never takes over your global links.
+
+```bash
+git -C ~/Documents/github/agent-dna config core.hooksPath .githooks
+```
+
 ### Cloud sessions
 
 Add this to the cloud environment's setup script:

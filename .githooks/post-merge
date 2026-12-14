@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Skip linked worktrees: installing from one would point ~/.agent-dna at a temporary folder
+if [ "$(git rev-parse --path-format=absolute --git-dir)" != "$(git rev-parse --path-format=absolute --git-common-dir)" ]; then
+    exit 0
+fi
+REPO="$(git rev-parse --show-toplevel)"
+exec "$REPO/install.sh" --global

@@ -38,4 +38,10 @@ Unscheduled work lives in GitHub issues labelled `backlog`, one priority label (
 
 ## Privacy
 
-Treat issues, PRs, commits and screenshots as public even in a private repo: placeholder names and amounts only, no real names, balances, emails or secrets. Never commit `.env*` files or build artifacts, and ask before installing or upgrading dependencies.
+Treat issues, PRs, commits and screenshots as public even in a private repo: placeholder names and amounts only, no real names, balances, emails or secrets. Never commit `.env*` files, build artifacts, or real secrets (API keys, tokens, credentials), and check `git diff --cached` before committing to verify none are staged. Ask before installing or upgrading dependencies.
+
+### Test and mock data (GitGuardian-safe)
+
+- Use obviously fake, non-matching placeholders (e.g. `test-token-placeholder`) instead of real-looking prefixes (`sk_live_`, `ghp_`, `AKIA`, `AIza`, `eyJ…`) or high-entropy random strings.
+- When a test must verify a specific token format, build the string dynamically in test setup rather than writing a literal.
+- Only add an inline `ggignore` comment (or `.gitguardian.yml` rule) when a literal secret-like pattern is strictly required by a test.

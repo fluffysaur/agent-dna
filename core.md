@@ -12,7 +12,11 @@ When a task finishes or the topic changes, tell the user to start a fresh sessio
 
 ## Git
 
-Commit, push and open PRs only when the user says so, each separately. Never merge, never commit to `main`, never force-push. Before branching, committing or opening a PR, read `git-and-pr.md`; the project's own `AGENTS.md` overrides it.
+Commit, push and open PRs only when the user says so, each separately. Never merge, never commit to `main`, never force-push, never commit secrets. Before branching, committing or opening a PR, read `git-and-pr.md`; the project's own `AGENTS.md` overrides it.
+
+## UI designs
+
+Use standalone `.html` previews (written to the scratchpad or artifact directory and opened or linked for the user) instead of the `Design` type or external design tools—it is more cost-effective and supports animations and interactive states.
 
 ## Writing for agents
 

@@ -24,9 +24,9 @@ Read the requirements (issue, diff, user message) and the project's UI conventio
 
 Use the first one available, and tell the user which:
 
-1. The agent's native design tool (Stitch on Antigravity, a Figma or artifact tool on Claude Code, or whatever Kiro offers).
-2. A published artifact, kept private.
-3. Standalone HTML written to the scratchpad directory, then opened or sent to the user.
+1. Standalone `.html` preview written to the scratchpad or artifact directory, then opened or linked for the user (default: lowest cost, portable, and supports animations and interactive states).
+2. A published HTML/preview artifact, kept private.
+3. The agent's native design tool (Stitch on Antigravity, Figma/artifact tool on Claude Code, or whatever Kiro offers) — only for static layouts when `.html` preview isn't viable.
 
 ## 4. Round
 
@@ -37,7 +37,7 @@ Build **one page** showing three labelled options (A, B, C) side by side, each a
 - Render at **360px** with demo data only: fake names and balances, at least one long name, and the empty and error states.
 - Give each option a one-line trade-off.
 
-Then ask with `AskUserQuestion`, two questions in one call:
+First send a visible message containing the clickable mockup link/path (or artifact link) and each option's one-line trade-off so the user can inspect the mockups before answering, then ask with `AskUserQuestion`, two questions in one call:
 
 - **Pick:** A, B or C (the user can add specifics via free text).
 - **Next:** "Explore more" or "Go with this".
